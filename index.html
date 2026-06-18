@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <title>For You, My Love</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --bg: #f9d6dd;
+      --text: #7b2d3e;
+      --accent: #e8a0ad;
+      --card-bg: rgba(255, 255, 255, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      font-weight: 400;
+      font-size: 1.15rem;
+      line-height: 1.9;
+    }
+
+    /*
+      NAVIGATION BAR
+      The href="#poems" links to the section with id="poems"
+    */
+    nav {
+      position: sticky;
+      top: 0;
+      background-color: var(--accent);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    nav .site-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+
+    nav ul a:hover {
+      opacity: 0.7;
+    }
+
+    /*
+      HERO SECTION
+    */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      background-color: #f9d6dd;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 500px;
+      opacity: 0.9;
+    }
+
+    .hero .date {
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    /*SECTION STYLES*/
+    section {
+      padding: 5rem 2rem;
+      width: 100%;
+    }
+
+    /*Inner wrapper keeps content centered*/
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    #poems {
+      background-color: #f5c2cc;
+    }
+
+    #essays {
+      background-color: #fce8ec;
+    }
+
+    #photos {
+      background-color: #f0b8c4;
+    }
+
+    .section-label {
+      font-size: 0.95rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 400;
+      margin-bottom: 3rem;
+      border-bottom: 1px solid rgba(123, 45, 62, 0.2);
+      padding-bottom: 1rem;
+    }
+
+    /* POEM CARDS: Copy and paste the card block to add more poems.*/
+    .poem-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .poem-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .poem-card p {
+      white-space: pre-line;
+      font-size: 1.15rem;
+      line-height: 2;
+      opacity: 0.9;
+    }
+
+    .poem-card .poem-date {
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    /*ESSAY CARDS: Copy the whole .essay-card block to add more essays*/
+    .essay-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .essay-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .essay-card p {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      opacity: 0.9;
+    }
+
+    /*
+      PHOTO GALLERY: Put your images in an "assets" folder next to this HTML file. Copy a <figure> block to add more photos.
+    */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .photo-grid figure {
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-grid figcaption {
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    /*FOOTER*/
+    footer {
+      text-align: center;
+      padding: 4rem 2rem;
+      background-color: var(--accent);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      opacity: 0.9;
+    }
+
+    footer small {
+      display: block;
+      margin-top: 0.5rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.95rem;
+      opacity: 0.6;
+      letter-spacing: 2px;
+    }
+
+    /*RESPONSIVE — MOBILE*/
+    @media (max-width: 600px) {
+      nav ul {
+        gap: 1rem;
+      }
+
+      nav ul a {
+        font-size: 0.75rem;
+      }
+
+      .poem-card,
+      .essay-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!--NAVIGATION.-->
+  <nav>
+    <span class="site-name">My Love Letter</span>
+    <ul>
+      <li><a href="#poems">Poems</a></li>
+      <li><a href="#essays">Essays</a></li>
+      <li><a href="#photos">Photos</a></li>
+    </ul>
+  </nav>
+
+
+  <!--HERO SECTION-->
+  <div class="hero">
+    <h1>A little place<br>I dedicate to the person<br><em>that made me believe on love again</em></h1>
+    <p>
+      My Love, everything I written, chosen, and placed on this page has you in mind.
+    </p>
+    <span class="date">Since May 28, 2026</span>
+  </div>
+
+
+  <!--POEMS SECTION: Copy and paste the entire .poem-card block to add more poems-->
+  <section id="poems">
+    <div class="section-inner">
+      <p class="section-label">Written Purely Out of My Heart</p>
+      <h2 class="section-title">Poems/Prose</h2>
+
+      <!--POEM 1-->
+      <div class="poem-card">
+        <div class="poem-card">
+          <h3>My Morticia</h3>
+          <p>
+            My Morticia, there's nothing to rush and nothing you need to prove to me.
+            If kindness feels unfamiliar, then we'll take it one day at a time.
+            I'll be here through the moments when trust comes easily, and the moments when it doesn't.
+
+            You don't have to carry the weight of being dismissed and unheard with me.
+            I want you to know that your thoughts, your feelings, your fears, and your joy —
+            all of it matters here. And if your heart needs time to believe that,
+            I'll gladly give it all the time it needs.
+
+            I love you.
+          </p>
+          <span class="poem-date">Written on — Month Day, Year</span>
+        </div>
+gitu
+      <!-- POEM 2 — Copy this block to add more poems -->
+      <div class="poem-card">
+        <h3>Cinema</h3>
+        <p>
+          When I first saw you, it felt as though I had finally found the light at the end of a tunnel I had been wandering through for far too long
+          There was something about you... something I still cannot fully name, that drew me closer
+          I saw a spark in you, a depth that made me want to know more, to uncover every layer hidden beneath that mystery
+
+          And then there was that moment in the cinema... When you hugged me, something shifted
+          It was such a simple gesture, yet it settled somewhere deep within me
+          Since then, you've lingered in my thoughts more often than not, as though a part of me is still standing in that moment
+          
+          The feeling is strange, almost unreal
+          Like I've been placed under a gentle spell, not one that clouds the mind, but one that clears it
+          For the first time in a long while, the noise has quieted
+
+          And in that calm, I think I have finally begun to understand what peace feels like
+          I couldn't live without you anymore, I crave your companion every second of my waking day
+          I love you, Rehn, I love you deepy
+        </p>
+        <span class="poem-date">Written on — June 7, 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!--ESSAYS SECTION: Replace the title and text in each essay card. For long essays, break your text into multiple <p> tags. Copy the whole .essay-card block to add more essays-->
+  <section id="essays">
+    <div class="section-inner">
+      <p class="section-label">Please excuse my corny writing</p>
+      <h2 class="section-title">Essays</h2>
+
+      <!-- ESSAY 1 — Replace with your own essay -->
+      <div class="essay-card">
+        <h3>Your Essay Title Here</h3>
+        <p>
+          Write your essay here. This is a great place to express your feelings
+          in longer form — a letter, a reflection, a memory, or anything
+          you want to share.
+        </p>
+        <p>
+          You can add a second paragraph by copying this &lt;p&gt; tag.
+          Keep going for as long as you need.
+        </p>
+      </div>
+
+      <!-- ESSAY 2 — Copy this block to add more essays -->
+      <div class="essay-card">
+        <h3>Another Essay Title</h3>
+        <p>
+          Your second essay goes here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+    PHOTOS SECTION
+    Replace src="assets/photo1.jpg" with your own image file paths.
+    Put your images in an "assets" folder next to this HTML file.
+    Replace the figcaption text with your own captions.
+    Copy a <figure> block to add more photos.
+  ============================================= -->
+  <section id="photos">
+    <div class="section-inner">
+      <p class="section-label">Moments I treasure</p>
+      <h2 class="section-title">Photos</h2>
+
+      <div class="photo-grid">
+
+        <!-- PHOTO 1 — Replace src and caption -->
+        <figure>
+          <img src="assets/photo1.jpg" alt="A memory of us" />
+          <figcaption>Your caption here — Month Year</figcaption>
+        </figure>
+
+        <!-- PHOTO 2 — Replace src and caption -->
+        <figure>
+          <img src="assets/photo2.jpg" alt="Another memory" />
+          <figcaption>Your caption here — Month Year</figcaption>
+        </figure>
+
+        <!-- PHOTO 3 — Replace src and caption -->
+        <figure>
+          <img src="assets/photo3.jpg" alt="Another memory" />
+          <figcaption>Your caption here — Month Year</figcaption>
+        </figure>
+
+        <!-- Copy the <figure> block above to add more photos -->
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+    FOOTER
+    Replace the quote and your name below.
+  ============================================= -->
+  <footer>
+    "You are my favorite everything."
+    <small>Made with love — Your Name</small>
+  </footer>
+
+</body>
+</html>
